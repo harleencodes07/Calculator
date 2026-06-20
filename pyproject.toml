@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "everyday-calculator"
+version = "0.1.0"
+description = "A simple Tkinter and console calculator project."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "Pillow>=10",
+]
+
+[project.scripts]
+everyday-calculator = "everyday_calculator.gui:main"
+everyday-calculator-console = "everyday_calculator.console:main"
+
+[tool.setuptools.packages.find]
+include = ["everyday_calculator*"]
+
+[tool.setuptools.package-data]
+"everyday_calculator.assets" = ["*.png"]

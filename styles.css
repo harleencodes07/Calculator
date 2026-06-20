@@ -1,0 +1,132 @@
+:root {
+  --bg: #fff7fb;
+  --panel: #ffe6f0;
+  --ink: #923b5b;
+  --shadow: #29222a;
+  --edge: #9f969c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+}
+
+.calculator {
+  width: min(100%, 760px);
+  min-height: 100vh;
+  padding: 24px 20px 42px;
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 58px;
+}
+
+.title-bar h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.title-bar img {
+  width: clamp(30px, 6vw, 46px);
+  height: clamp(30px, 6vw, 46px);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.display {
+  width: min(100%, 552px);
+  height: 110px;
+  margin: 44px auto 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0 8px 0 18px;
+  border: 3px ridge var(--edge);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.buttons {
+  width: 340px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  grid-auto-rows: 102px;
+  gap: 12px 9px;
+}
+
+button {
+  width: 60px;
+  height: 102px;
+  border: 0;
+  border-right: 3px solid var(--shadow);
+  border-bottom: 3px solid var(--shadow);
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 1.75rem/1 "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: #ffd6e8;
+  outline: 3px solid #eaa8c1;
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+@media (max-width: 520px) {
+  .calculator {
+    padding-inline: 14px;
+  }
+
+  .title-bar {
+    gap: 10px;
+  }
+
+  .display {
+    height: 86px;
+    margin-block: 34px 48px;
+  }
+
+  .buttons {
+    width: min(100%, 310px);
+    grid-template-columns: repeat(5, minmax(48px, 56px));
+    grid-auto-rows: 82px;
+    justify-content: center;
+    gap: 10px 7px;
+  }
+
+  button {
+    width: 100%;
+    height: 82px;
+    font-size: 1.45rem;
+  }
+}
